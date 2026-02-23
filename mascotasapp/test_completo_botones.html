@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Completo de Botones - VetGuard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            background: #2a2a3e;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #3b3b5e;
+        }
+        .test-section h2 {
+            color: #3b82f6;
+            margin-top: 0;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        .test-button.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .test-button.danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            background: #1a1a2e;
+            border-left: 4px solid #3b82f6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .result.success {
+            border-color: #10b981;
+            background: #0a2e20;
+        }
+        .result.error {
+            border-color: #ef4444;
+            background: #2e0a0a;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.ok {
+            background: #10b981;
+            color: white;
+        }
+        .status.error {
+            background: #ef4444;
+            color: white;
+        }
+        .status.pending {
+            background: #f59e0b;
+            color: white;
+        }
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        pre {
+            margin: 5px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Completo de Botones - VetGuard Premium</h1>
+    
+    <div class="test-section">
+        <h2>
+            🔐 Test 1: Autenticación
+            <span id="auth-status" class="status pending">ESPERANDO</span>
+        </h2>
+        <div class="button-grid">
+            <button class="test-button" onclick="testLogin()">Test Login Doctor</button>
+            <button class="test-button" onclick="testLoginCliente()">Test Login Cliente</button>
+            <button class="test-button" onclick="testLoginFailed()">Test Login Incorrecto</button>
+            <button class="test-button" onclick="testRegister()">Test Registro</button>
+        </div>
+        <div id="auth-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>
+            🐾 Test 2: Funciones Globales (window)
+            <span id="functions-status" class="status pending">ESPERANDO</span>
+        </h2>
+        <button class="test-button success" onclick="testWindowFunctions()">Verificar Funciones</button>
+        <div id="functions-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>
+            📡 Test 3: Conexión con API
+            <span id="api-status" class="status pending">ESPERANDO</span>
+        </h2>
+        <div class="button-grid">
+            <button class="test-button" onclick="testAPIEndpoint('/api/auth/login', 'POST')">Test Login Endpoint</button>
+            <button class="test-button" onclick="testAPIEndpoint('/api/mascotas', 'GET')">Test Mascotas</button>
+            <button class="test-button" onclick="testAPIEndpoint('/api/productos', 'GET')">Test Productos</button>
+            <button class="test-button" onclick="testAPIEndpoint('/api/servicios', 'GET')">Test Servicios</button>
+        </div>
+        <div id="api-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>
+            🎯 Test 4: Botones del HTML
+            <span id="html-status" class="status pending">ESPERANDO</span>
+        </h2>
+        <button class="test-button success" onclick="testHTMLButtons()">Buscar Botones en HTML</button>
+        <div id="html-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        let testToken = null;
+        
+        function log(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#60a5fa';
+            element.innerHTML += `<pre style="color: ${color}">[${timestamp}] ${message}</pre>`;
+            element.scrollTop = element.scrollHeight;
+        }
+        
+        function setStatus(statusId, status) {
+            const element = document.getElementById(statusId);
+            element.textContent = status;
+            element.className = 'status ' + (status === 'OK' ? 'ok' : status === 'ERROR' ? 'error' : 'pending');
+        }
+        
+        async function testLogin() {
+            log('auth-result', '----------------------------------------', 'info');
+            log('auth-result', 'TEST LOGIN DOCTOR', 'info');
+            log('auth-result', '----------------------------------------', 'info');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'admin@vet.com', password: 'admin123' })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    testToken = data.access_token;
+                    log('auth-result', `✅ LOGIN EXITOSO`, 'success');
+                    log('auth-result', `Usuario: ${data.user.email}`, 'success');
+                    log('auth-result', `Rol: ${data.user.role}`, 'success');
+                    log('auth-result', `Token: ${data.access_token.substring(0, 30)}...`, 'success');
+                    setStatus('auth-status', 'OK');
+                } else {
+                    log('auth-result', `❌ LOGIN FALLÓ: ${data.detail}`, 'error');
+                    setStatus('auth-status', 'ERROR');
+                }
+            } catch (error) {
+                log('auth-result', `❌ ERROR: ${error.message}`, 'error');
+                setStatus('auth-status', 'ERROR');
+            }
+        }
+        
+        async function testLoginCliente() {
+            log('auth-result', '----------------------------------------', 'info');
+            log('auth-result', 'TEST LOGIN CLIENTE', 'info');
+            log('auth-result', '----------------------------------------', 'info');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'cliente@vet.com', password: 'cliente123' })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log('auth-result', `✅ LOGIN CLIENTE EXITOSO`, 'success');
+                    log('auth-result', `Usuario: ${data.user.email}`, 'success');
+                    log('auth-result', `Rol: ${data.user.role}`, 'success');
+                } else {
+                    log('auth-result', `❌ LOGIN FALLÓ: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                log('auth-result', `❌ ERROR: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testLoginFailed() {
+            log('auth-result', '----------------------------------------', 'info');
+            log('auth-result', 'TEST LOGIN INCORRECTO (debe fallar)', 'info');
+            log('auth-result', '----------------------------------------', 'info');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'fake@email.com', password: 'wrongpass' })
+                });
+                
+                if (!response.ok) {
+                    log('auth-result', `✅ CORRECTO: Credenciales incorrectas rechazadas`, 'success');
+                } else {
+                    log('auth-result', `❌ ERROR: No debería permitir login incorrecto`, 'error');
+                }
+            } catch (error) {
+                log('auth-result', `❌ ERROR: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testRegister() {
+            log('auth-result', '----------------------------------------', 'info');
+            log('auth-result', 'TEST REGISTRO', 'info');
+            log('auth-result', '----------------------------------------', 'info');
+            
+            const randomEmail = `test${Date.now()}@test.com`;
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email: randomEmail,
+                        password: 'test123',
+                        role: 'cliente'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log('auth-result', `✅ REGISTRO EXITOSO`, 'success');
+                    log('auth-result', `Email: ${randomEmail}`, 'success');
+                    log('auth-result', `Usuario ID: ${data.user.id}`, 'success');
+                } else {
+                    log('auth-result', `❌ REGISTRO FALLÓ: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                log('auth-result', `❌ ERROR: ${error.message}`, 'error');
+            }
+        }
+        
+        function testWindowFunctions() {
+            log('functions-result', '----------------------------------------', 'info');
+            log('functions-result', 'VERIFICANDO FUNCIONES EN WINDOW', 'info');
+            log('functions-result', '----------------------------------------', 'info');
+            
+            const requiredFunctions = [
+                'handleLogin',
+                'handleRegister',
+                'showLoginForm',
+                'showRegisterForm',
+                'showAddPetModal',
+                'editPet',
+                'savePet',
+                'deletePet',
+                'showAddProductModal',
+                'editProduct',
+                'saveProduct',
+                'deleteProduct',
+                'showAddServiceModal',
+                'editService',
+                'saveService',
+                'deleteService',
+                'showAddAppointmentModal',
+                'editAppointment',
+                'saveAppointment',
+                'deleteAppointment',
+                'acceptAppointment',
+                'cancelAppointment',
+                'completeAppointment',
+                'filterAppointmentsByStatus',
+                'showTicketModal',
+                'generateTicket',
+                'updateTicketTotal',
+                'addToCart',
+                'removeFromCart',
+                'clearCart',
+                'checkout',
+                'showTab',
+                'handleLogout',
+                'closeModal'
+            ];
+            
+            let allOk = true;
+            let missing = [];
+            
+            requiredFunctions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    log('functions-result', `✅ ${funcName}`, 'success');
+                } else {
+                    log('functions-result', `❌ ${funcName} - NO ENCONTRADA`, 'error');
+                    missing.push(funcName);
+                    allOk = false;
+                }
+            });
+            
+            log('functions-result', '----------------------------------------', 'info');
+            if (allOk) {
+                log('functions-result', `✅ TODAS LAS FUNCIONES DISPONIBLES (${requiredFunctions.length})`, 'success');
+                setStatus('functions-status', 'OK');
+            } else {
+                log('functions-result', `❌ FALTAN ${missing.length} FUNCIONES`, 'error');
+                log('functions-result', `Faltantes: ${missing.join(', ')}`, 'error');
+                setStatus('functions-status', 'ERROR');
+            }
+        }
+        
+        async function testAPIEndpoint(endpoint, method = 'GET') {
+            log('api-result', `Testing ${method} ${endpoint}...`, 'info');
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' }
+                };
+                
+                if (method === 'POST' && endpoint.includes('login')) {
+                    options.body = JSON.stringify({ email: 'admin@vet.com', password: 'admin123' });
+                }
+                
+                if (testToken && method === 'GET') {
+                    options.headers['Authorization'] = `Bearer ${testToken}`;
+                }
+                
+                const response = await fetch(`${API_URL}${endpoint.replace('/api', '')}`, options);
+                
+                if (response.ok) {
+                    log('api-result', `✅ ${endpoint} - Status ${response.status}`, 'success');
+                    setStatus('api-status', 'OK');
+                } else {
+                    log('api-result', `⚠️ ${endpoint} - Status ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log('api-result', `❌ ${endpoint} - ERROR: ${error.message}`, 'error');
+                setStatus('api-status', 'ERROR');
+            }
+        }
+        
+        async function testHTMLButtons() {
+            log('html-result', '----------------------------------------', 'info');
+            log('html-result', 'BUSCANDO BOTONES EN HTML PRINCIPAL', 'info');
+            log('html-result', '----------------------------------------', 'info');
+            
+            try {
+                const response = await fetch('/');
+                const html = await response.text();
+                
+                const buttons = [
+                    { pattern: /onclick=".*handleLogin.*"/, name: 'Botón Login' },
+                    { pattern: /onclick=".*handleRegister.*"/, name: 'Botón Register' },
+                    { pattern: /onclick=".*showRegisterForm.*"/, name: 'Link a Registro' },
+                    { pattern: /onclick=".*showLoginForm.*"/, name: 'Link a Login' },
+                    { pattern: /onclick=".*showAddPetModal.*"/, name: 'Botón Agregar Mascota' },
+                    { pattern: /onclick=".*showAddAppointmentModal.*"/, name: 'Botón Agendar Cita' },
+                    { pattern: /onclick=".*showAddProductModal.*"/, name: 'Botón Agregar Producto' },
+                    { pattern: /onclick=".*showAddServiceModal.*"/, name: 'Botón Agregar Servicio' },
+                    { pattern: /onclick=".*showTab.*"/, name: 'Botones de Navegación' },
+                    { pattern: /onclick=".*handleLogout.*"/, name: 'Botón Logout' }
+                ];
+                
+                let allFound = true;
+                buttons.forEach(button => {
+                    if (button.pattern.test(html)) {
+                        log('html-result', `✅ ${button.name} - ENCONTRADO`, 'success');
+                    } else {
+                        log('html-result', `❌ ${button.name} - NO ENCONTRADO`, 'error');
+                        allFound = false;
+                    }
+                });
+                
+                log('html-result', '----------------------------------------', 'info');
+                if (allFound) {
+                    log('html-result', `✅ TODOS LOS BOTONES ENCONTRADOS`, 'success');
+                    setStatus('html-status', 'OK');
+                } else {
+                    log('html-result', `⚠️ ALGUNOS BOTONES NO ENCONTRADOS`, 'error');
+                    setStatus('html-status', 'ERROR');
+                }
+                
+            } catch (error) {
+                log('html-result', `❌ ERROR: ${error.message}`, 'error');
+                setStatus('html-status', 'ERROR');
+            }
+        }
+        
+        // Inicialización
+        log('auth-result', '🚀 Página de tests cargada', 'success');
+        log('auth-result', 'Haz clic en los botones para ejecutar las pruebas', 'info');
+    </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+---
+// Dashboard Component
+---
+
+<div id="dashboard" class="hidden min-h-screen">
+    <!-- Navbar -->
+    <nav class="glass-strong border-b border-slate-700 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-white">VetGuard Premium</h1>
+                <span id="user-role-badge" class="badge"></span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Carrito de compras (solo para clientes) -->
+                <button id="cart-button" class="btn-glass px-4 py-2 rounded-xl font-medium relative hidden">
+                    <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+                <span id="user-email" class="text-slate-300 text-sm"></span>
+                <button id="btn-logout" 
+                        class="btn-glass px-4 py-2 rounded-xl font-medium hover:bg-red-500/30 text-slate-300">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="max-w-7xl mx-auto p-6">
+        <!-- Navigation Tabs -->
+        <div class="glass-strong rounded-2xl p-2 mb-6 inline-flex space-x-2">
+            <button id="tab-clientes" 
+                    class="px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2 hidden">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Clientes
+            </button>
+            <button id="tab-mascotas" 
+                    class="px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                Mascotas
+            </button>
+            <button id="tab-citas" 
+                    class="px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Citas
+            </button>
+            <button id="tab-tienda" 
+                    class="px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                Tienda
+            </button>
+            <button id="tab-servicios" 
+                    class="px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                Servicios
+            </button>
+        </div>
+        
+        <!-- Clientes Section (Nueva vista principal para doctores) -->
+        <div id="section-clientes" class="animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-white">Gestión de Clientes</h2>
+                <div class="flex space-x-3">
+                    <input type="text" id="client-search" placeholder="Buscar cliente por nombre o teléfono..." oninput="filterClients()"
+                           class="px-4 py-2 rounded-xl text-sm bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 w-64">
+                    <button onclick="showAddClientModal()" 
+                            class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                        + Nuevo Cliente
+                    </button>
+                </div>
+            </div>
+            
+            <div id="clients-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Clients will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Mascotas Section (Ahora secundario) -->
+        <div id="section-mascotas" class="hidden animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-3xl font-bold text-white">Registro de Mascotas</h2>
+                    <span id="total-pets-badge" class="bg-blue-600/50 text-blue-200 px-3 py-1 rounded-full text-sm font-semibold border border-blue-500/50 hidden">0</span>
+                </div>
+                <div class="flex space-x-3">
+                    <input type="text" id="search-pets" placeholder="Buscar mascota..." 
+                           class="px-4 py-2 rounded-xl text-sm">
+                    <button id="btn-add-pet" 
+                            class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                        Agregar Mascota
+                    </button>
+                </div>
+            </div>
+            
+            <div id="pets-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pets will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Citas Section -->
+        <div id="section-citas" class="hidden animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">Gestión de Citas</h2>
+                <div class="flex space-x-3">
+                    <input type="text" id="search-appointments" placeholder="Buscar cita..." 
+                           class="px-4 py-2 rounded-xl text-sm">
+                    <button id="btn-add-appointment" 
+                            class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                        Nueva Cita
+                    </button>
+                </div>
+            </div>
+            
+            <div id="appointments-container" class="space-y-4">
+                <!-- Appointments will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Tienda Section -->
+        <div id="section-tienda" class="hidden animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">Tienda de Productos</h2>
+                <button id="btn-add-product" class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all hidden">
+                    Agregar Producto
+                </button>
+            </div>
+            
+            <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Servicios Section -->
+        <div id="section-servicios" class="hidden animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">Servicios Veterinarios</h2>
+                <button id="btn-add-service" class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all hidden">
+                    Agregar Servicio
+                </button>
+            </div>
+            
+            <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Services will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Checkout Section -->
+        <div id="section-checkout" class="hidden animate-fadeIn">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold">Checkout</h2>
+                    <button id="btn-back-to-shop" class="btn-glass px-4 py-2 rounded-xl">
+                        ← Volver a la tienda
+                    </button>
+                </div>
+                
+                <div class="glass-strong rounded-2xl p-6 mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Artículos en el Carrito</h3>
+                    <div id="cart-items-container" class="space-y-3 mb-6">
+                        <!-- Cart items will be rendered here -->
+                    </div>
+                    
+                    <div class="border-t border-slate-600 pt-4 mb-6">
+                        <div class="flex justify-between items-center text-xl font-bold">
+                            <span>Total:</span>
+                            <span id="cart-total" class="text-blue-400">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Forma de Pago *</label>
+                            <select id="cart-payment" class="w-full px-4 py-3 rounded-xl">
+                                <option value="">Seleccionar...</option>
+                                <option value="efectivo">Efectivo</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="transferencia">Transferencia</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Dirección de Envío (opcional)</label>
+                            <input type="text" id="cart-address" placeholder="Ingresa tu dirección" 
+                                   class="w-full px-4 py-3 rounded-xl">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Notas (opcional)</label>
+                            <textarea id="cart-notes" placeholder="Instrucciones especiales..." 
+                                      class="w-full px-4 py-3 rounded-xl" rows="3"></textarea>
+                        </div>
+                        
+                        <button id="btn-checkout" class="btn-success w-full py-4 rounded-xl font-semibold text-lg">
+                            Confirmar Pedido 🎉
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals will be added here -->
+<div id="modals-container"></div>

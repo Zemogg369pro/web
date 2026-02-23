@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login - VetGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .test-box {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #444;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .log {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #3b82f6;
+            padding-left: 10px;
+        }
+        .success { border-color: #22c55e; color: #22c55e; }
+        .error { border-color: #ef4444; color: #ef4444; }
+        .info { border-color: #3b82f6; color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test de Login - VetGuard Premium</h1>
+    
+    <div class="test-box">
+        <h3>Credenciales de Prueba</h3>
+        <input type="email" id="email" value="admin@vet.com" placeholder="Email">
+        <input type="password" id="password" value="admin123" placeholder="Contraseña">
+        <button onclick="testLogin()">🚀 Probar Login</button>
+        <button onclick="clearLog()">🧹 Limpiar Log</button>
+    </div>
+    
+    <div class="test-box">
+        <h3>📋 Log de Pruebas</h3>
+        <div id="log" class="log"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        
+        function addLog(message, type = 'info') {
+            const log = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+        
+        async function testLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            addLog('🔄 Iniciando prueba de login...', 'info');
+            addLog(`📧 Email: ${email}`, 'info');
+            addLog(`🔐 Password: ${'*'.repeat(password.length)}`, 'info');
+            addLog(`🌐 API URL: ${API_URL}/auth/login`, 'info');
+            
+            try {
+                addLog('⏳ Enviando petición POST...', 'info');
+                
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                addLog(`📊 Status Code: ${response.status}`, response.ok ? 'success' : 'error');
+                
+                const data = await response.json();
+                addLog(`📦 Respuesta recibida:`, 'info');
+                addLog(JSON.stringify(data, null, 2), 'info');
+                
+                if (response.ok) {
+                    addLog('✅ ¡LOGIN EXITOSO!', 'success');
+                    addLog(`👤 Usuario: ${data.user.email}`, 'success');
+                    addLog(`👔 Rol: ${data.user.role}`, 'success');
+                    addLog(`🔑 Token generado correctamente`, 'success');
+                } else {
+                    addLog('❌ LOGIN FALLIDO', 'error');
+                    addLog(`Error: ${data.detail || 'Error desconocido'}`, 'error');
+                }
+                
+            } catch (error) {
+                addLog('❌ ERROR DE CONEXIÓN', 'error');
+                addLog(`Detalles: ${error.message}`, 'error');
+                addLog('Verifica que el servidor esté corriendo en http://localhost:8000', 'error');
+                console.error('Error completo:', error);
+            }
+        }
+        
+        // Log inicial
+        addLog('✅ Test de login cargado correctamente', 'success');
+        addLog('Presiona el botón para iniciar la prueba', 'info');
+    </script>
+</body>
+</html>

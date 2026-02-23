@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+</head>
+<body style="background: #1a1a1a; color: white; padding: 50px;">
+    <h1>Test Botón Simple</h1>
+    <button onclick="alert('Botón funciona!'); testFunction();" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+        Click Me!
+    </button>
+    
+    <div id="result" style="margin-top: 20px; padding: 10px; background: #333;"></div>
+    
+    <script>
+        function testFunction() {
+            document.getElementById('result').innerHTML = 'Función ejecutada correctamente!';
+            console.log('testFunction called');
+        }
+        console.log('Script loaded');
+    </script>
+</body>
+</html>

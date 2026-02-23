@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetGuard Premium</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Imágenes de fondo difuminadas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=1200&q=80') center/cover no-repeat;
+            filter: blur(2px);
+            z-index: -1;
+        }
+        
+        /* Glassmorphism Formal */
+        .glass {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-strong {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow: 0 8px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+        
+        .glass-card {
+            background: rgba(51, 65, 85, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(51, 65, 85, 0.7);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.5);
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+        
+        .btn-glass {
+            background: rgba(71, 85, 105, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glass:hover {
+            background: rgba(71, 85, 105, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        input, textarea, select {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #e2e8f0;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: rgba(148, 163, 184, 0.6);
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: rgba(59, 130, 246, 0.6);
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Badges de Estado */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+        
+        .badge-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .badge-confirmed {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .badge-completed {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .badge-canceled {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Animaciones */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Scrollbar personalizado */
+        .scrollbar-thin {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(71, 85, 105, 0.8) rgba(30, 41, 59, 0.5);
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.8);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.9);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        /* Layout crítico (no depende de Tailwind CDN) */
+        #landing-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        #landing-page > div {
+            max-width: 28rem;
+            width: 100%;
+        }
+        #dashboard {
+            min-height: 100vh;
+        }
+        
+        /* Animación de entrada para servicios */
+        .service-item {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-10px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="text-white">
+    
+    <!-- Landing Page / Login / Register -->
+    <div id="landing-page" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-strong rounded-3xl p-8 max-w-md w-full fade-in">
+            <div class="text-center mb-8">
+                <div class="mb-4">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-xl">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-4xl font-bold mb-2 text-white">
+                    VetGuard Premium
+                </h1>
+                <p class="text-slate-300 text-sm font-medium">Sistema Integral de Gestión Veterinaria</p>
+                
+                <!-- Usuarios de Prueba -->
+                <div class="mt-4 p-3 bg-blue-900/30 rounded-xl border border-blue-400/30">
+                    <p class="text-blue-200 text-xs font-semibold mb-1">👤 Usuario Demo:</p>
+                    <p class="text-blue-100 text-xs">🩺 Veterinario: <span class="font-mono">admin@vet.com</span> / <span class="font-mono">admin123</span></p>
+                </div>
+            </div>
+            
+                <!-- Login Form -->
+            <div id="login-form" class="space-y-4">
+                <h2 class="text-2xl font-semibold mb-4">Iniciar Sesión</h2>
+                <div>
+                    <input type="email" id="login-email" placeholder="Email" value="admin@vet.com"
+                           class="w-full px-4 py-3 rounded-xl focus:ring-2 focus:ring-purple-400 text-black">
+                </div>
+                <div>
+                    <input type="password" id="login-password" placeholder="Contraseña" value="admin123"
+                           class="w-full px-4 py-3 rounded-xl focus:ring-2 focus:ring-purple-400 text-black">
+                </div>
+                <div id="login-error" class="text-red-300 text-sm hidden"></div>
+                <!-- ID removed to avoid double binding if js adds listener by ID -->
+                <button type="button" id="btn-login" onclick="handleLogin()"
+                        class="btn-primary w-full py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                    Ingresar
+                </button>
+                <div class="text-center text-sm text-purple-200 mt-4">
+                    ¿No tienes cuenta? 
+                    <button type="button" id="btn-show-register" onclick="showRegisterForm()" class="font-semibold text-white hover:underline bg-transparent border-0 cursor-pointer">Regístrate aquí</button>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="register-form" class="space-y-4 hidden">
+                <h2 class="text-2xl font-semibold mb-4">Crear Cuenta Veterinario</h2>
+                <div>
+                    <input type="text" id="register-name" placeholder="Nombre completo"
+                           class="w-full px-4 py-3 rounded-xl focus:ring-2 focus:ring-purple-400 text-black">
+                </div>
+                <div>
+                    <input type="email" id="register-email" placeholder="Email" 
+                           class="w-full px-4 py-3 rounded-xl focus:ring-2 focus:ring-purple-400 text-black">
+                </div>
+                <div>
+                    <input type="password" id="register-password" placeholder="Contraseña" 
+                           class="w-full px-4 py-3 rounded-xl focus:ring-2 focus:ring-purple-400 text-black">
+                </div>
+                <div id="register-error" class="text-red-300 text-sm hidden"></div>
+                <button type="button" id="btn-register" onclick="handleRegister()"
+                        class="btn-primary w-full py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                    Registrarse
+                </button>
+                <div class="text-center text-sm text-purple-200 mt-4">
+                    ¿Ya tienes cuenta? 
+                    <button type="button" id="btn-show-login" onclick="showLoginForm()" class="font-semibold text-white hover:underline bg-transparent border-0 cursor-pointer">Inicia sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard (Cliente o Doctor) -->
+    <div id="dashboard" class="hidden" style="display:none">
+        <!-- Sidebar Vertical -->
+        <aside class="w-64 shrink-0 flex flex-col glass-strong border-r border-white/10" style="height:100vh;position:sticky;top:0;overflow:hidden">
+            <!-- Logo -->
+            <div class="p-5 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4m0 0h18"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-bold text-white leading-tight">VetGuard</h1>
+                        <p class="text-xs text-blue-400 font-semibold tracking-wide">PREMIUM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User info -->
+            <div class="px-5 py-4 border-b border-white/10">
+                <p class="text-xs text-slate-500 font-medium mb-0.5">Usuario</p>
+                <p id="user-name" class="text-sm font-bold text-white truncate"></p>
+                <span id="user-role-badge" class="badge text-xs mt-1"></span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 p-3 space-y-1 pt-4 overflow-y-auto">
+                <button id="tab-home" onclick="showTab('home')"
+                        class="sidebar-btn w-full px-4 py-3 rounded-xl font-semibold transition-all flex items-center gap-3 text-slate-300 hover:bg-white/10">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Dashboard
+                </button>
+                <button id="tab-clientes" onclick="showTab('clientes')"
+                        class="sidebar-btn w-full px-4 py-3 rounded-xl font-semibold transition-all flex items-center gap-3 text-slate-300 hover:bg-white/10 hidden">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Clientes
+                </button>
+                <button id="tab-mascotas" onclick="showTab('mascotas')"
+                        class="sidebar-btn w-full px-4 py-3 rounded-xl font-semibold transition-all flex items-center gap-3 text-slate-300 hover:bg-white/10">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    Mascotas
+                </button>
+                <button id="tab-citas" onclick="showTab('citas')"
+                        class="sidebar-btn w-full px-4 py-3 rounded-xl font-semibold transition-all flex items-center gap-3 text-slate-300 hover:bg-white/10">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Citas
+                    <span id="reminder-badge" class="hidden ml-auto bg-orange-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button id="tab-tienda" onclick="showTab('tienda')"
+                        class="sidebar-btn w-full px-4 py-3 rounded-xl font-semibold transition-all flex items-center gap-3 text-slate-300 hover:bg-white/10">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    Tienda
+                </button>
+                <button id="tab-servicios" onclick="showTab('servicios')"
+                        class="sidebar-btn w-full px-4 py-3 rounded-xl font-semibold transition-all flex items-center gap-3 text-slate-300 hover:bg-white/10">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    Servicios
+                </button>
+            </nav>
+
+            <!-- User info + actions -->
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <button id="cart-button" onclick="showTab('checkout')" class="w-full btn-glass px-3 py-2 rounded-xl font-medium flex items-center justify-between gap-2 hidden">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Carrito
+                    </div>
+                    <span id="cart-count" class="bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+                <!-- Notification bell (doctor only) -->
+                <div class="relative hidden" id="notif-wrapper">
+                    <button onclick="toggleNotifPanel()"
+                            id="notif-bell-btn"
+                            class="w-full btn-glass px-3 py-2 rounded-xl font-medium text-slate-300 hover:bg-white/10 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                            Notificaciones
+                        </div>
+                        <span id="notif-badge"
+                              class="hidden bg-red-500 text-white text-xs font-bold rounded-full min-w-[1.25rem] h-5 flex items-center justify-center px-1 animate-pulse">0</span>
+                    </button>
+                    <!-- Dropdown panel -->
+                    <div id="notif-panel"
+                         class="hidden absolute bottom-full left-0 right-0 mb-2 glass-strong rounded-2xl overflow-hidden shadow-2xl z-50 max-h-80 flex flex-col">
+                        <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+                            <span class="text-white font-semibold text-sm">Notificaciones</span>
+                            <div class="flex items-center gap-3">
+                                <button onclick="markAllNotifRead()" class="text-xs text-blue-400 hover:text-blue-300">Marcar leídas</button>
+                                <button onclick="clearAllNotifications()" class="text-xs text-red-400 hover:text-red-300">🗑️ Eliminar todas</button>
+                            </div>
+                        </div>
+                        <div id="notif-list" class="overflow-y-auto flex-1 divide-y divide-white/5">
+                            <p class="text-slate-400 text-xs text-center py-4">Sin notificaciones</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="btn-logout"
+                        class="w-full btn-glass px-3 py-2 rounded-xl font-medium hover:bg-red-500/30 text-slate-300 flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <div class="flex-1 p-6 overflow-y-auto min-h-screen">
+
+            <!-- Dashboard Home Section -->
+            <div id="section-home" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-white mb-6">Dashboard</h2>
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                    <div class="rounded-2xl p-6 text-white flex flex-col justify-between" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">
+                        <div class="flex justify-between items-start">
+                            <svg class="w-9 h-9 opacity-90" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M9 11a4 4 0 100-8 4 4 0 000 8z"></path>
+                            </svg>
+                            <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">Total</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-4xl font-bold" id="stat-clients">--</p>
+                            <p class="text-white/80 text-sm font-medium mt-1">Clientes</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl p-6 text-white flex flex-col justify-between" style="background:linear-gradient(135deg,#10b981,#065f46)">
+                        <div class="flex justify-between items-start">
+                            <svg class="w-9 h-9 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">Total</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-4xl font-bold" id="stat-pets">--</p>
+                            <p class="text-white/80 text-sm font-medium mt-1">Mascotas</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl p-6 text-white flex flex-col justify-between" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6)">
+                        <div class="flex justify-between items-start">
+                            <svg class="w-9 h-9 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">Hoy</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-4xl font-bold" id="stat-citas-hoy">--</p>
+                            <p class="text-white/80 text-sm font-medium mt-1">Citas</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl p-6 text-white flex flex-col justify-between" style="background:linear-gradient(135deg,#f97316,#c2410c)">
+                        <div class="flex justify-between items-start">
+                            <svg class="w-9 h-9 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                            <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">Total</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-4xl font-bold" id="stat-services">--</p>
+                            <p class="text-white/80 text-sm font-medium mt-1">Servicios</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Citas de Hoy -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Citas de Hoy
+                    </h3>
+                    <div id="dashboard-citas-hoy" class="text-slate-400 text-sm">
+                        <div class="text-center py-6">Cargando...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clientes Section (solo doctores) -->
+            <div id="section-clientes" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-white">Gestión de Clientes</h2>
+                    <div class="flex space-x-3">
+                        <input type="text" id="client-search" placeholder="Buscar cliente por nombre o teléfono..." oninput="filterClients()"
+                               class="px-4 py-2 rounded-xl text-sm bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 w-64">
+                        <button onclick="showAddClientModal()"
+                                class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                            + Nuevo Cliente
+                        </button>
+                    </div>
+                </div>
+                <div id="clients-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Clients loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Mascotas Section -->
+            <div id="section-mascotas" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-white">Registro de Mascotas</h2>
+                    <div class="flex space-x-3">
+                        <input type="text" id="search-pets" placeholder="Buscar mascota..." 
+                               onkeyup="filterPets()" 
+                               class="px-4 py-2 rounded-xl text-sm">
+                        <button id="btn-add-pet" onclick="showAddPetModal()" 
+                                class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                            Agregar Mascota
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="pets-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Pets will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Citas Section -->
+            <div id="section-citas" class="hidden fade-in">
+                <!-- Header row -->
+                <div class="flex flex-wrap gap-3 items-center justify-between mb-4">
+                    <h2 class="text-3xl font-bold text-white">Gestión de Citas</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <input type="text" id="search-appointments" placeholder="Buscar por mascota, cliente, motivo..."
+                               onkeyup="filterAppointments()"
+                               class="px-4 py-2 rounded-xl text-sm bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 w-64">
+                        <button id="btn-add-appointment" onclick="showAddAppointmentModal()"
+                                class="btn-primary px-5 py-2 rounded-xl font-semibold text-sm hover:shadow-lg transition-all">
+                            + Nueva Cita
+                        </button>
+                        <button id="btn-clear-history" onclick="clearAppointmentHistory()"
+                                class="hidden px-4 py-2 rounded-xl font-semibold bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-all text-sm">
+                            🗑️ Limpiar historial
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtros de Estado -->
+                <div class="glass-strong rounded-2xl p-2 mb-6 inline-flex flex-wrap gap-2">
+                    <button id="filter-pending" onclick="filterAppointmentsByStatus('pendiente')"
+                            class="px-5 py-2 rounded-xl font-medium transition-all text-sm">
+                        ⏳ Pendientes
+                    </button>
+                    <button id="filter-confirmed" onclick="filterAppointmentsByStatus('confirmada')"
+                            class="px-5 py-2 rounded-xl font-medium transition-all text-sm">
+                        ✅ Confirmadas
+                    </button>
+                    <button id="filter-completed" onclick="filterAppointmentsByStatus('completada')"
+                            class="px-5 py-2 rounded-xl font-medium transition-all text-sm">
+                        ✔️ Completadas
+                    </button>
+                    <button id="filter-cancelled" onclick="filterAppointmentsByStatus('cancelada')"
+                            class="px-5 py-2 rounded-xl font-medium transition-all text-sm">
+                        ❌ Canceladas
+                    </button>
+                    <button id="filter-all" onclick="filterAppointmentsByStatus('all')"
+                            class="px-5 py-2 rounded-xl font-medium transition-all text-sm">
+                        📋 Todas
+                    </button>
+                </div>
+
+                <div id="appointments-container" class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                    <!-- Appointments will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Tienda Section -->
+            <div id="section-tienda" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-white">Catálogo de Productos</h2>
+                    <div class="flex space-x-3">
+                        <input type="text" id="search-products" placeholder="Buscar producto..." 
+                               onkeyup="filterProducts()" 
+                               class="px-4 py-2 rounded-xl text-sm">
+                        <button id="btn-add-product" onclick="showAddProductModal()" 
+                                class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all hidden">
+                            Agregar Producto
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Servicios Section -->
+            <div id="section-servicios" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-white">Servicios Veterinarios</h2>
+                    <div class="flex space-x-3">
+                        <input type="text" id="search-services" placeholder="Buscar servicio..." 
+                               onkeyup="filterServices()" 
+                               class="px-4 py-2 rounded-xl text-sm">
+                        <button id="btn-add-service" onclick="showAddServiceModal()" 
+                                class="btn-primary px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all hidden">
+                            Agregar Servicio
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Services will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Sección Checkout -->
+            <div id="section-checkout" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-white flex items-center gap-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Checkout - Procesar Pago
+                    </h2>
+                    <button onclick="showTab('tienda')" class="btn-glass px-6 py-3 rounded-xl font-semibold hover:bg-slate-700/80 transition-all">
+                        ← Volver a la Tienda
+                    </button>
+                </div>
+                
+                <div class="glass-strong rounded-3xl p-8">
+                    <div id="cart-items-container" class="space-y-3 mb-6 max-h-96 overflow-y-auto">
+                        <!-- Items del carrito se agregan aquí dinámicamente -->
+                    </div>
+                    
+                    <div class="border-t border-slate-600 pt-6 mb-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-2xl font-bold">Total a Pagar:</span>
+                            <span id="cart-total" class="text-3xl font-bold text-green-400">$0.00</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">🏦 Forma de Pago *</label>
+                                <select id="cart-payment" class="w-full px-6 py-4 rounded-xl text-lg focus:ring-2 focus:ring-blue-400 bg-slate-700/50 border border-slate-600">
+                                    <option value="">Selecciona una forma de pago</option>
+                                    <option value="efectivo">💵 Efectivo</option>
+                                    <option value="tarjeta">💳 Tarjeta de Crédito/Débito</option>
+                                    <option value="transferencia">🏦 Transferencia Bancaria</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">📍 Dirección de Envío (opcional)</label>
+                                <input type="text" id="cart-address" placeholder="Calle, número, colonia, ciudad..."
+                                       class="w-full px-6 py-4 rounded-xl text-lg focus:ring-2 focus:ring-blue-400 bg-slate-700/50 border border-slate-600">
+                            </div>
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">📝 Notas adicionales (opcional)</label>
+                                <textarea id="cart-notes" placeholder="Comentarios adicionales sobre tu orden..."
+                                          class="w-full px-6 py-4 rounded-xl text-lg focus:ring-2 focus:ring-blue-400 bg-slate-700/50 border border-slate-600 h-24"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <button onclick="checkout()" 
+                                class="btn-success flex-1 py-4 rounded-xl text-lg font-bold hover:shadow-2xl transition-all">
+                            💳 Finalizar Compra y Pagar
+                        </button>
+                        <button onclick="clearCart()" 
+                                class="btn-glass flex-1 py-4 rounded-xl text-lg font-bold hover:bg-red-500/30 transition-all">
+                            🗑️ Vaciar Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para Agregar/Editar Mascota -->
+    <div id="pet-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-strong rounded-3xl p-8 max-w-md w-full fade-in">
+            <h3 class="text-2xl font-bold mb-6" id="pet-modal-title">Agregar Mascota</h3>
+            <div class="space-y-4">
+                <input type="hidden" id="pet-id">
+                <input type="text" id="pet-nombre" placeholder="Nombre" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="text" id="pet-especie" placeholder="Especie (Ej: Perro, Gato)" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="text" id="pet-raza" placeholder="Raza" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="number" id="pet-edad" placeholder="Edad (años)" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <textarea id="pet-historial" placeholder="Historial Médico" 
+                          class="w-full px-4 py-3 rounded-xl h-24"></textarea>
+                <div class="flex space-x-3">
+                    <button onclick="savePet()" 
+                            class="btn-primary flex-1 py-3 rounded-xl font-semibold">
+                        Guardar
+                    </button>
+                    <button onclick="closeModal('pet-modal')" 
+                            class="btn-glass flex-1 py-3 rounded-xl font-semibold">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para Agregar/Editar Producto -->
+    <div id="product-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-strong rounded-3xl p-8 max-w-md w-full fade-in">
+            <h3 class="text-2xl font-bold mb-6" id="product-modal-title">Agregar Producto</h3>
+            <div class="space-y-4">
+                <input type="hidden" id="product-id">
+                <input type="text" id="product-nombre" placeholder="Nombre del producto" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <textarea id="product-descripcion" placeholder="Descripción" 
+                          class="w-full px-4 py-3 rounded-xl h-20"></textarea>
+                <input type="number" id="product-precio" placeholder="Precio" step="0.01"
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="number" id="product-stock" placeholder="Stock disponible" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="text" id="product-imagen" placeholder="URL de imagen (opcional)" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <div class="flex space-x-3">
+                    <button onclick="saveProduct()" 
+                            class="btn-primary flex-1 py-3 rounded-xl font-semibold">
+                        Guardar
+                    </button>
+                    <button onclick="closeModal('product-modal')" 
+                            class="btn-glass flex-1 py-3 rounded-xl font-semibold">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para Agendar/Editar Cita -->
+    <div id="appointment-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-strong rounded-3xl p-8 max-w-2xl w-full fade-in max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-bold mb-6" id="appointment-modal-title">Agendar Cita</h3>
+            <div class="space-y-4">
+                <input type="hidden" id="appointment-id">
+                <select id="appointment-pet" class="w-full px-4 py-3 rounded-xl">
+                    <option value="">Selecciona una mascota</option>
+                </select>
+                <input type="date" id="appointment-fecha" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="time" id="appointment-hora" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="text" id="appointment-motivo" placeholder="Motivo de la consulta" 
+                       class="w-full px-4 py-3 rounded-xl">
+                
+                <!-- Sección de Servicios -->
+                <div class="glass rounded-xl p-4">
+                    <h4 class="font-semibold text-white mb-3 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                            Servicios Solicitados (Opcional)
+                        </div>
+                        <span id="appointment-services-count" class="text-xs px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 font-semibold">0 seleccionados</span>
+                    </h4>
+                    <p class="text-sm text-slate-400 mb-3">Selecciona los servicios que deseas para esta cita</p>
+                    
+                    <!-- Buscador de servicios -->
+                    <div class="mb-3 relative">
+                        <input type="text" 
+                               id="appointment-services-search" 
+                               placeholder="🔍 Buscar servicios..." 
+                               class="w-full px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-600 text-white text-sm focus:border-blue-500 focus:outline-none transition-colors"
+                               onkeyup="filterAppointmentServices()">
+                        <svg class="w-4 h-4 absolute right-3 top-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Lista de servicios con scroll mejorado -->
+                    <div id="appointment-services-list" class="space-y-2 max-h-64 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-600 scrollbar-track-slate-800/50">
+                        <!-- Services checkboxes will be loaded here -->
+                    </div>
+                    
+                    <!-- Resumen de selección -->
+                    <div class="mt-4 pt-4 border-t border-slate-600 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-sm text-slate-300">
+                                <svg class="w-4 h-4 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="font-semibold">Total estimado:</span>
+                            </div>
+                            <span class="text-xl font-bold text-green-400" id="appointment-services-total">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-sm text-slate-300">
+                                <svg class="w-4 h-4 mr-2 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="font-semibold">Duración estimada:</span>
+                            </div>
+                            <span class="text-lg font-bold text-purple-400" id="appointment-services-duration">0 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <textarea id="appointment-notas" placeholder="Notas adicionales (opcional)" 
+                          class="w-full px-4 py-3 rounded-xl h-20"></textarea>
+                <div id="appointment-estado-container" class="hidden">
+                    <select id="appointment-estado" class="w-full px-4 py-3 rounded-xl">
+                        <option value="pendiente">⏳ Pendiente</option>
+                        <option value="confirmada">✅ Confirmada</option>
+                        <option value="completada">✔️ Completada</option>
+                        <option value="cancelada">❌ Cancelada</option>
+                    </select>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="saveAppointment()" 
+                            class="btn-primary flex-1 py-3 rounded-xl font-semibold">
+                        Guardar
+                    </button>
+                    <button onclick="closeModal('appointment-modal')" 
+                            class="btn-glass flex-1 py-3 rounded-xl font-semibold">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para Agregar/Editar Servicio -->
+    <div id="service-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-strong rounded-3xl p-8 max-w-md w-full fade-in">
+            <h3 class="text-2xl font-bold mb-6" id="service-modal-title">Agregar Servicio</h3>
+            <div class="space-y-4">
+                <input type="hidden" id="service-id">
+                <input type="text" id="service-nombre" placeholder="Nombre del servicio" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <textarea id="service-descripcion" placeholder="Descripción del servicio" 
+                          class="w-full px-4 py-3 rounded-xl h-20"></textarea>
+                <input type="number" id="service-precio" placeholder="Precio" step="0.01"
+                       class="w-full px-4 py-3 rounded-xl">
+                <input type="number" id="service-duracion" placeholder="Duración (minutos)" 
+                       class="w-full px-4 py-3 rounded-xl">
+                <div class="flex space-x-3">
+                    <button onclick="saveService()" 
+                            class="btn-primary flex-1 py-3 rounded-xl font-semibold">
+                        Guardar
+                    </button>
+                <button onclick="closeModal('service-modal')" 
+                            class="btn-glass flex-1 py-3 rounded-xl font-semibold">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para Generar Ticket -->
+    <div id="ticket-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-strong rounded-3xl p-8 max-w-2xl w-full fade-in max-h-[90vh] overflow-y-auto scrollbar-thin">
+            <h3 class="text-2xl font-bold mb-6 flex items-center">
+                <svg class="w-7 h-7 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Generar Ticket de Servicio
+            </h3>
+            <div class="space-y-4">
+                <input type="hidden" id="ticket-appointment-id">
+                
+                <div class="glass rounded-xl p-4 mb-4 border-l-4 border-blue-500">
+                    <h4 class="font-semibold text-white mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Información de la Cita
+                    </h4>
+                    <p class="text-sm text-slate-300" id="ticket-appointment-info"></p>
+                </div>
+                
+                <div class="glass rounded-xl p-4">
+                    <h4 class="font-semibold text-white mb-3 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                            Seleccionar Servicios Realizados
+                        </div>
+                        <span id="ticket-services-count" class="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-400 font-semibold">0 seleccionados</span>
+                    </h4>
+                    <p class="text-sm text-slate-400 mb-3">Marca los servicios que se realizaron en esta consulta</p>
+                    
+                    <!-- Buscador de servicios -->
+                    <div class="mb-3 relative">
+                        <input type="text" 
+                               id="ticket-services-search" 
+                               placeholder="🔍 Buscar servicios..." 
+                               class="w-full px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-600 text-white text-sm focus:border-green-500 focus:outline-none transition-colors"
+                               onkeyup="filterTicketServices()">
+                        <svg class="w-4 h-4 absolute right-3 top-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    
+                    <div id="ticket-services-list" class="space-y-2 mb-4 max-h-64 overflow-y-auto pr-2 scrollbar-thin">
+                        <!-- Services checkboxes will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="glass rounded-xl p-4 bg-gradient-to-r from-green-500/20 to-blue-500/20 border border-green-500/30">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold text-white flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Total a Cobrar:
+                        </span>
+                        <span class="text-3xl font-bold text-white" id="ticket-total">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button onclick="generateTicket()" 
+                            class="btn-success flex-1 py-3 rounded-xl font-semibold flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Generar Ticket
+                    </button>
+                    <button onclick="closeModal('ticket-modal')" 
+                            class="btn-glass flex-1 py-3 rounded-xl font-semibold">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Container for dynamic modals -->
+    <div id="modals-container"></div>
+
+    <script src="/static/js/app.js?v=31"></script>
+    <script>
+        // Verificar que las funciones estén disponibles
+        console.log('Checking functions availability...');
+        console.log('handleLogin:', typeof window.handleLogin);
+        console.log('handleRegister:', typeof window.handleRegister);
+        console.log('showLoginForm:', typeof window.showLoginForm);
+        console.log('showRegisterForm:', typeof window.showRegisterForm);
+        
+        // Mostrar usuarios predeterminados en consola
+        console.log('%c=== USUARIOS PREDETERMINADOS ===', 'color: #00ff00; font-size: 16px; font-weight: bold');
+        console.log('%cDoctor: admin@vet.com / admin123', 'color: #00ffff; font-size: 14px');
+        console.log('%cCliente: cliente@vet.com / cliente123', 'color: #00ffff; font-size: 14px');
+    </script>
+</body>
+</html>
